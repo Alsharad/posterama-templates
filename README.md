@@ -90,5 +90,5 @@ link and a few example posters.
 
 ## Examples
 
-[SuFxGIT/poster-templates](https://github.com/SuFxGIT/poster-templates) has 21 finished
+[posterama/posterama-templates](https://github.com/posterama/posterama-templates) has 21 finished
 templates (fades, floating cards, duotones, collection posters, rating tickets) to learn from.
