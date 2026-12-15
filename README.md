@@ -20,6 +20,7 @@
    (`https://github.com/<you>/posterama-templates`) and sync. Your templates appear in
    every template picker.
 5. After each change, push to your fork and click **Sync** on the Repositories page.
+6. To share your templates with everyone, follow the [sharing guide](SHARING.md).
 
 ## Repo layout
 
@@ -84,9 +85,11 @@ pattern, with worked examples.
 
 ## Share your templates
 
-Your fork is public, so anyone can add its URL to their Posterama. If you made something
-good, open an issue on [Posterama](https://github.com/SuFxGIT/posterama/issues) with a
-link and a few example posters.
+Your fork is public, so anyone can add it to their Posterama. Once you push, it shows up in
+Posterama's **Community** tab, where people can add it in one click.
+
+**[Read the sharing guide →](SHARING.md)** It covers testing, thumbnails, fonts you're
+allowed to share, the `posterama-templates` topic, and getting a template into the defaults.
 
 ## Examples
 
