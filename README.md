@@ -2,7 +2,8 @@
 
 <p align="center">
   A starter repo for making your own <a href="https://github.com/SuFxGIT/posterama">Posterama</a>
-  poster templates. Fork it, add your templates, and add your fork to Posterama.
+  poster templates. Click <b>Use this template</b>, add your templates, and share them with
+  everyone through Posterama's Community tab.
 </p>
 
 <p align="center">
@@ -11,16 +12,19 @@
 
 ## Get started
 
-1. **Fork this repo** (the **Fork** button at the top of this page).
+1. **Make your own copy:** click the green **Use this template** button at the top of this
+   page, then **Create a new repository**. Keep it **public** and name it whatever you like,
+   such as `my-posterama-templates`. (Forking works too.)
 2. **Copy the `Example` folder** and give the copy your template's name, like `My-Fade`.
    The folder name becomes the template's ID, so keep it short and without spaces.
 3. **Edit `template.yml`** in your new folder: set `name`, `description` and `author`,
    then change the steps.
-4. **Add your fork to Posterama:** **Repositories → Add Repository**, paste your fork's URL
-   (`https://github.com/<you>/posterama-templates`) and sync. Your templates appear in
+4. **Add your repo to Posterama:** **Repositories → Add Repository**, paste your repo's URL
+   (`https://github.com/<you>/my-posterama-templates`) and sync. Your templates appear in
    every template picker.
-5. After each change, push to your fork and click **Sync** on the Repositories page.
-6. To share your templates with everyone, follow the [sharing guide](SHARING.md).
+5. After each change, push and click **Sync** on the Repositories page.
+6. **Add the `posterama-templates` topic** to your repo (the gear next to **About**), so it
+   shows up in everyone's Community tab. The [sharing guide](SHARING.md) covers the rest.
 
 ## Repo layout
 
@@ -85,8 +89,8 @@ pattern, with worked examples.
 
 ## Share your templates
 
-Your fork is public, so anyone can add it to their Posterama. Once you push, it shows up in
-Posterama's **Community** tab, where people can add it in one click.
+Your repo is public, so anyone can add it to their Posterama. With the `posterama-templates`
+topic it shows up in Posterama's **Community** tab, where people add it in one click.
 
 **[Read the sharing guide →](SHARING.md)** It covers testing, thumbnails, fonts you're
 allowed to share, the `posterama-templates` topic, and getting a template into the defaults.
@@ -95,3 +99,9 @@ allowed to share, the `posterama-templates` topic, and getting a template into t
 
 [posterama/posterama-templates](https://github.com/posterama/posterama-templates) has 21 finished
 templates (fades, floating cards, duotones, collection posters, rating tickets) to learn from.
+
+## License
+
+The starter (the README, guides and the `Example` template) is MIT licensed: copy it, change
+it, and publish your templates under any license you like. DejaVu Sans keeps its own free
+license, in `Example/resources/fonts`.

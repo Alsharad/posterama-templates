@@ -1,16 +1,18 @@
 # Share your templates
 
-This guide takes you from a fork of this repo to templates anyone can add to their
-Posterama in one click. It takes about ten minutes, plus the time you spend designing.
+This guide takes you from this starter to templates anyone can add to their Posterama in
+one click. It takes about ten minutes, plus the time you spend designing.
 
-## 1. Fork this repo
+## 1. Make your own repo
 
-Click **Fork** at the top of the
-[starter repo](https://github.com/SuFxGIT/posterama-templates). Keep the fork **public**
-(the default). Posterama can only find and sync public repos.
+On the [starter repo](https://github.com/SuFxGIT/posterama-templates), click the green
+**Use this template** button, then **Create a new repository**.
 
-You can rename your fork in **Settings → General**, for example to
-`my-posterama-templates`. It still counts as a fork.
+- Pick a name, like `my-posterama-templates` or `retro-posters`.
+- Keep it **public**. Posterama can only find and sync public repos.
+
+This gives you a clean repo of your own with just the `Example` template and these guides.
+Prefer forking? The **Fork** button works too, and the rest of this guide is the same.
 
 ## 2. Make your templates
 
@@ -52,18 +54,20 @@ Preview**, right-click the preview to save it, and resize it to about 600 × 900
 
 ## 6. Push
 
-Commit and push to your fork's default branch. That's all it takes to publish.
+Commit and push to your repo's default branch. That's all it takes to publish.
 
 ## 7. Show up in Posterama's Community tab
 
 Posterama's **Community** tab lists shared template repos and lets anyone add one with a
-single click. Your repo appears there when either of these is true:
+single click. To appear there, give your repo the **`posterama-templates` topic**:
 
-- it's a **fork** of this repo (or of
-  [posterama/posterama-templates](https://github.com/posterama/posterama-templates)) and you
-  have pushed to it, or
-- it has the **`posterama-templates` topic**: click the gear next to **About** and type it
-  under **Topics**. Use this if you made your repo without forking.
+1. On your repo's page, click the gear next to **About**.
+2. Under **Topics**, type `posterama-templates` and press Enter.
+3. Click **Save changes**.
+
+That's it. (Forks of the starter or of
+[posterama/posterama-templates](https://github.com/posterama/posterama-templates) are also
+picked up once you push to them, but the topic is the sure way.)
 
 The list refreshes about once an hour, or right away with **Refresh** on the Community tab.
 
