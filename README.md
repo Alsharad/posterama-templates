@@ -97,8 +97,8 @@ allowed to share, the `posterama-templates` topic, and getting a template into t
 
 ## Examples
 
-[posterama/posterama-templates](https://github.com/posterama/posterama-templates) has 18 finished
-templates (fades, floating cards, duotones, collection posters, rating tickets) to learn from.
+[posterama/posterama-templates](https://github.com/posterama/posterama-templates) has 16 finished
+templates (fades, floating cards, duotones, collection posters) to learn from.
 [DarkMatte Variations](https://github.com/SuFxGIT/darkmatte-variations) is a pack made from this
 starter, the way yours will be.
 

@@ -6,7 +6,7 @@
 # Full reference: template-authoring.md in this repo.
 
 name: "Example"                      # shown in Posterama's template picker
-description: "Bottom fade with the logo (or the title) and the year"
+description: "Bottom fade with the logo, or the title when there is no logo"
 version: "1.0"
 author: "Your name"
 
@@ -62,21 +62,3 @@ steps:
       - "-geometry"
       - "+0+150"
       - "-composite"
-
-  # 4. The year in small letters under the logo or title.
-  - name: "year"
-    condition: "year != null"
-    args:
-      - "-font"
-      - "{{templateResources}}/fonts/DejaVuSans-Bold.ttf"
-      - "-pointsize"
-      - "34"
-      - "-kerning"
-      - "8"
-      - "-fill"
-      - "rgba(255,255,255,0.8)"
-      - "-gravity"
-      - "south"
-      - "-annotate"
-      - "+0+80"
-      - "{{year}}"
