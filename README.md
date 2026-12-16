@@ -97,9 +97,10 @@ allowed to share, the `posterama-templates` topic, and getting a template into t
 
 ## Examples
 
-[posterama/posterama-templates](https://github.com/posterama/posterama-templates) has 16 finished
+[posterama/posterama-templates](https://github.com/posterama/posterama-templates) has 15 finished
 templates (fades, floating cards, duotones, collection posters) to learn from.
-[DarkMatte Variations](https://github.com/SuFxGIT/darkmatte-variations) is a pack made from this
+[DarkMatte Variations](https://github.com/SuFxGIT/darkmatte-variations) and
+[Musikmann Variations](https://github.com/SuFxGIT/musikmann-variations) are packs made from this
 starter, the way yours will be.
 
 ## License
