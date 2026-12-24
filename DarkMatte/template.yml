@@ -7,7 +7,7 @@
 
 name: "DarkMatte"
 description: "Matte grade and dark gradient with the logo low on the poster"
-version: "3.4"
+version: "3.5"
 author: "Alsharad (from SuFx)"
 
 variables:
@@ -94,7 +94,7 @@ steps:
   - name: "season-label"
     condition: "isSeason"
     args:
-      # SEASON TWO: Arimo Regular 38px, 1.3px spacing (real widths 266/287/308, ours 266/286/307), bottom row 1417
+      # SEASON TWO: Arimo Regular 38px, 1.3px spacing (real widths 266/287/308, ours 266/286/307), bottom row 1407, about 20 px under the logo
       - "("
       - "+size"
       - "-stroke"
@@ -118,7 +118,7 @@ steps:
       - "-gravity"
       - "south"
       - "-geometry"
-      - "+0+83"
+      - "+0+93"
       - "-compose"
       - "over"
       - "-composite"
