@@ -41,18 +41,13 @@ steps:
       - "60000@"
       - "-resize"
       - "700x145>"
-      # White like real DarkMatte logos: grey, then the brightest tone to white
-      # (one-colour logos go fully white, darker details stay darker)
-      - "-background"
-      - "black"
-      - "-alpha"
-      - "background"
-      - "-colorspace"
-      - "gray"
+      # White like real DarkMatte logos: each pixel's brightness (its strongest
+      # channel, so red, orange and green count as bright), and 60% or brighter
+      # to white; dark detail inside a logo stays dark
       - "-channel"
       - "RGB"
       - "-fx"
-      - "u/maxima"
+      - "min(1,max(u.r,max(u.g,u.b))/0.6)"
       - "+channel"
       - ")"
       - "-gravity"
