@@ -1,6 +1,6 @@
 # DarkMatte Collections
 # DarkMatte for collections: the logo with the DarkMatte COLLECTION lettering
-# under it, tinted with the art's most vivid colour. TMDB has no collection logos,
+# under it in white. TMDB has no collection logos,
 # so Posterama uses the logo of the member whose name matches; with no logo the
 # name is set in capitals in its place. Turn "Add logo" on when applying.
 # Note: Template ID is determined by the directory name
@@ -9,8 +9,8 @@
 # Based on SuFx's template in SuFxGIT/darkmatte-variations (MIT).
 
 name: "DarkMatte Collections"
-description: "DarkMatte for collections: the logo with COLLECTION under it in the art's accent colour"
-version: "3.1"
+description: "DarkMatte for collections: the logo with COLLECTION under it"
+version: "3.2"
 author: "Alsharad (from SuFx)"
 
 variables:
@@ -20,12 +20,6 @@ variables:
     value: "title == null ? 80 : title.length <= 8 ? 96 : title.length <= 14 ? 80 : title.length <= 22 ? 66 : 56"
 
 steps:
-  - name: "keep-original"
-    args:
-      # The ungraded art, for picking the COLLECTION colour
-      - "+write"
-      - "mpr:orig"
-
   - name: "darken-base"
     args:
       - "-gamma"
@@ -42,14 +36,19 @@ steps:
     condition: "hasLogo"
     args:
       - "("
+      # Real DarkMatte: about 50,000 px of logo, bottom on row 1327 just above COLLECTION
       - "{{logoPath}}"
+      - "-trim"
+      - "+repage"
       - "-resize"
-      - "470x190"
+      - "50000@"
+      - "-resize"
+      - "700x150>"
       - ")"
       - "-gravity"
       - "south"
       - "-geometry"
-      - "+0+165"
+      - "+0+173"
       - "-compose"
       - "over"
       - "-composite"
@@ -90,85 +89,8 @@ steps:
 
   - name: "collection-label"
     args:
-      # COLLECTION from the DarkMatte kit, tinted with the art's most vivid colour
-      - "("
-      - "mpr:orig"
-      - "-resize"
-      - "50x75!"
-      - "-write"
-      - "mpr:s"
-      - "+delete"
-      - "("
-      - "mpr:s"
-      - "-colorspace"
-      - "HSB"
-      - "-channel"
-      - "G"
-      - "-separate"
-      - "+channel"
-      - ")"
-      - "("
-      - "mpr:s"
-      - "-colorspace"
-      - "HSB"
-      - "-channel"
-      - "B"
-      - "-separate"
-      - "+channel"
-      - ")"
-      - "-compose"
-      - "multiply"
-      - "-composite"
-      - "-evaluate"
-      - "pow"
-      - "8"
-      - "-write"
-      - "mpr:w"
-      - "+delete"
-      - "("
-      - "mpr:s"
-      - "mpr:w"
-      - "-compose"
-      - "multiply"
-      - "-composite"
-      - "-scale"
-      - "1x1!"
-      - ")"
-      - "("
-      - "mpr:w"
-      - "-scale"
-      - "1x1!"
-      - ")"
-      - "-fx"
-      - "u/max(v,0.000001)"
-      - "-colorspace"
-      - "HSL"
-      - "-channel"
-      - "G"
-      - "-evaluate"
-      - "max"
-      - "60%"
-      - "-channel"
-      - "B"
-      - "-evaluate"
-      - "set"
-      - "55%"
-      - "+channel"
-      - "-colorspace"
-      - "sRGB"
-      - "-scale"
-      - "1000x1500!"
-      - "("
+      # COLLECTION from the DarkMatte kit, white like most real DarkMatte collections
       - "{{templateResources}}/overlays/defaultCollection.png"
-      - "-alpha"
-      - "extract"
-      - ")"
-      - "-alpha"
-      - "off"
-      - "-compose"
-      - "CopyOpacity"
-      - "-composite"
-      - ")"
       - "-compose"
       - "over"
       - "-composite"
