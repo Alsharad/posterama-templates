@@ -1,0 +1,86 @@
+# DarkMatte
+# Matched to real DarkMatte uploads on ThePosterDB (Cassandra Crossing, Fall, Lords of
+# Chaos, Red Eye, Ernest & Celestine, Miss Congeniality, Marrowbone): a matte grade
+# (midtones darker by gamma 1.3, blacks lifted to #202020, whites kept white) and a
+# #202020 fade that starts at about row 780 and is solid by row 1220, with no vignette.
+# Based on SuFx's DarkMatte in SuFxGIT/darkmatte-variations (MIT).
+
+name: "DarkMatte"
+description: "Matte grade and dark gradient with the logo low on the poster"
+version: "3.1"
+author: "Alsharad (from SuFx)"
+
+steps:
+  - name: "darken-base"
+    args:
+      - "-gamma"
+      - "0.77"
+      - "+level"
+      - "12.5%,100%"
+
+  - name: "gradient-overlay"
+    args:
+      - "{{templateResources}}/overlays/defaultGradient.png"
+      - "-composite"
+
+  - name: "add-logo"
+    condition: "hasLogo && !isSeason"
+    args:
+      - "("
+      - "{{logoPath}}"
+      - "-resize"
+      - "520x230"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+112"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "add-logo-season"
+    condition: "hasLogo && isSeason"
+    args:
+      - "("
+      - "{{logoPath}}"
+      - "-resize"
+      - "380x180"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+145"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "season-label"
+    condition: "isSeason"
+    args:
+      # SEASON TWO: Arimo Regular 36pt, baseline y=1393
+      - "("
+      - "+size"
+      - "-stroke"
+      - "none"
+      - "-strokewidth"
+      - "0"
+      - "-background"
+      - "none"
+      - "-fill"
+      - "white"
+      - "-font"
+      - "{{templateResources}}/fonts/Arimo-Regular.ttf"
+      - "-pointsize"
+      - "36"
+      - "-kerning"
+      - "2"
+      - "label:{{seasonLabelWords|upper}}"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+97"
+      - "-compose"
+      - "over"
+      - "-composite"
