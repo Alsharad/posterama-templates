@@ -7,8 +7,18 @@
 
 name: "DarkMatte"
 description: "Matte grade and dark gradient with the logo low on the poster"
-version: "3.2"
+version: "3.3"
 author: "Alsharad (from SuFx)"
+
+variables:
+  # Real DarkMatte logo size: about 50,000 px on movies, about 62,000 px on shows,
+  # where tall logos (Malcolm in the Middle, 198 px) are not capped at 135
+  logoArea:
+    type: expr
+    value: "isTv ? '62000@' : '50000@'"
+  logoMax:
+    type: expr
+    value: "isTv ? '750x200>' : '820x135>'"
 
 steps:
   - name: "darken-base"
@@ -27,14 +37,14 @@ steps:
     condition: "hasLogo && !isSeason"
     args:
       - "("
-      # Real DarkMatte: about 50,000 px of logo, centred on row 1287
+      # Real DarkMatte: logo sized by area (see variables), centred on row 1287
       - "{{logoPath}}"
       - "-trim"
       - "+repage"
       - "-resize"
-      - "50000@"
+      - "{{logoArea}}"
       - "-resize"
-      - "820x135>"
+      - "{{logoMax}}"
       - ")"
       - "-gravity"
       - "center"
@@ -53,9 +63,9 @@ steps:
       - "-trim"
       - "+repage"
       - "-resize"
-      - "50000@"
+      - "62000@"
       - "-resize"
-      - "820x135>"
+      - "750x200>"
       - ")"
       - "-gravity"
       - "south"

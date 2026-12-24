@@ -10,7 +10,7 @@
 
 name: "DarkMatte Collections"
 description: "DarkMatte for collections: the logo with COLLECTION under it"
-version: "3.2"
+version: "3.3"
 author: "Alsharad (from SuFx)"
 
 variables:
@@ -36,14 +36,14 @@ steps:
     condition: "hasLogo"
     args:
       - "("
-      # Real DarkMatte: about 50,000 px of logo, bottom on row 1327 just above COLLECTION
+      # Real DarkMatte: about 60,000 px of logo, at most 145 tall, bottom on row 1327 just above COLLECTION
       - "{{logoPath}}"
       - "-trim"
       - "+repage"
       - "-resize"
-      - "50000@"
+      - "60000@"
       - "-resize"
-      - "700x150>"
+      - "700x145>"
       - ")"
       - "-gravity"
       - "south"
