@@ -10,7 +10,7 @@
 
 name: "DarkMatte Collections"
 description: "DarkMatte for collections: the logo with COLLECTION under it"
-version: "3.3"
+version: "3.4"
 author: "Alsharad (from SuFx)"
 
 variables:
@@ -44,6 +44,19 @@ steps:
       - "60000@"
       - "-resize"
       - "700x145>"
+      # White like real DarkMatte logos: grey, then the brightest tone to white
+      # (one-colour logos go fully white, darker details stay darker)
+      - "-background"
+      - "black"
+      - "-alpha"
+      - "background"
+      - "-colorspace"
+      - "gray"
+      - "-channel"
+      - "RGB"
+      - "-fx"
+      - "u/maxima"
+      - "+channel"
       - ")"
       - "-gravity"
       - "south"

@@ -7,7 +7,7 @@
 
 name: "DarkMatte"
 description: "Matte grade and dark gradient with the logo low on the poster"
-version: "3.3"
+version: "3.4"
 author: "Alsharad (from SuFx)"
 
 variables:
@@ -45,6 +45,19 @@ steps:
       - "{{logoArea}}"
       - "-resize"
       - "{{logoMax}}"
+      # White like real DarkMatte logos: grey, then the brightest tone to white
+      # (one-colour logos go fully white, darker details stay darker)
+      - "-background"
+      - "black"
+      - "-alpha"
+      - "background"
+      - "-colorspace"
+      - "gray"
+      - "-channel"
+      - "RGB"
+      - "-fx"
+      - "u/maxima"
+      - "+channel"
       - ")"
       - "-gravity"
       - "center"
@@ -66,6 +79,19 @@ steps:
       - "62000@"
       - "-resize"
       - "750x200>"
+      # White like real DarkMatte logos: grey, then the brightest tone to white
+      # (one-colour logos go fully white, darker details stay darker)
+      - "-background"
+      - "black"
+      - "-alpha"
+      - "background"
+      - "-colorspace"
+      - "gray"
+      - "-channel"
+      - "RGB"
+      - "-fx"
+      - "u/maxima"
+      - "+channel"
       - ")"
       - "-gravity"
       - "south"
