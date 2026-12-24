@@ -1,0 +1,99 @@
+# DarkMatte Border
+# DarkMatte with a thin, half-transparent white frame inset from the edge.
+# Note: Template ID is determined by the directory name
+
+# Grade and fade matched to real DarkMatte uploads (see DarkMatte/template.yml).
+# Based on SuFx's template in SuFxGIT/darkmatte-variations (MIT).
+
+name: "DarkMatte Border"
+description: "DarkMatte with a thin light frame inset from the edge"
+version: "3.1"
+author: "Alsharad (from SuFx)"
+
+steps:
+  - name: "darken-base"
+    args:
+      - "-gamma"
+      - "0.77"
+      - "+level"
+      - "12.5%,100%"
+
+  - name: "gradient-overlay"
+    args:
+      - "{{templateResources}}/overlays/defaultGradient.png"
+      - "-composite"
+
+  - name: "add-logo"
+    condition: "hasLogo && !isSeason"
+    args:
+      - "("
+      - "{{logoPath}}"
+      - "-resize"
+      - "520x230"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+112"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "add-logo-season"
+    condition: "hasLogo && isSeason"
+    args:
+      - "("
+      - "{{logoPath}}"
+      - "-resize"
+      - "380x180"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+145"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "season-label"
+    condition: "isSeason"
+    args:
+      # SEASON TWO: Arimo Regular 36pt, baseline y=1393
+      - "("
+      - "+size"
+      - "-stroke"
+      - "none"
+      - "-strokewidth"
+      - "0"
+      - "-background"
+      - "none"
+      - "-fill"
+      - "white"
+      - "-font"
+      - "{{templateResources}}/fonts/Arimo-Regular.ttf"
+      - "-pointsize"
+      - "36"
+      - "-kerning"
+      - "2"
+      - "label:{{seasonLabelWords|upper}}"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+97"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "border"
+    args:
+      # Last, so nothing draws over the frame
+      - "-fill"
+      - "none"
+      - "-stroke"
+      - "rgba(255,255,255,0.55)"
+      - "-strokewidth"
+      - "3"
+      - "-draw"
+      - "rectangle 32,32 967,1467"
+      - "+stroke"
