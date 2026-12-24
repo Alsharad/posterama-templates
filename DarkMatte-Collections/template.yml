@@ -1,6 +1,5 @@
 # DarkMatte Collections
-# DarkMatte for collections: the logo with the DarkMatte COLLECTION lettering
-# under it in white. TMDB has no collection logos,
+# DarkMatte for collections: the logo with COLLECTION in white under it. TMDB has no collection logos,
 # so Posterama uses the logo of the member whose name matches; with no logo the
 # name is set in capitals in its place. Turn "Add logo" on when applying.
 # Note: Template ID is determined by the directory name
@@ -10,7 +9,7 @@
 
 name: "DarkMatte Collections"
 description: "DarkMatte for collections: the logo with COLLECTION under it"
-version: "3.4"
+version: "3.5"
 author: "Alsharad (from SuFx)"
 
 variables:
@@ -97,8 +96,32 @@ steps:
 
   - name: "collection-label"
     args:
-      # COLLECTION from the DarkMatte kit, white like most real DarkMatte collections
-      - "{{templateResources}}/overlays/defaultCollection.png"
+      # COLLECTION in Cinzel (free Trajan revival, like DarkMatte's lettering):
+      # 62pt, 1px spacing = 419x46 like the real label, bottom on row 1388
+      - "("
+      - "+size"
+      - "-stroke"
+      - "none"
+      - "-strokewidth"
+      - "0"
+      - "-background"
+      - "none"
+      - "-fill"
+      - "white"
+      - "-font"
+      - "{{templateResources}}/fonts/Cinzel.ttf"
+      - "-pointsize"
+      - "62"
+      - "-kerning"
+      - "1"
+      - "label:COLLECTION"
+      - "-trim"
+      - "+repage"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+111"
       - "-compose"
       - "over"
       - "-composite"
