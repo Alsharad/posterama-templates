@@ -7,18 +7,25 @@
 
 name: "DarkMatte Border"
 description: "DarkMatte with a thin light frame inset from the edge"
-version: "3.5"
+version: "3.6"
 author: "Alsharad (from SuFx)"
 
 variables:
-  # Real DarkMatte logo size: about 50,000 px on movies, about 62,000 px on shows,
-  # where tall logos (Malcolm in the Middle, 198 px) are not capped at 135
+  # Real DarkMatte logo size: about 50,000 px on movies, about 62,000 px on shows
+  # and seasons, where tall logos (Malcolm in the Middle, 198 px) are not capped at 135
   logoArea:
     type: expr
-    value: "isTv ? '62000@' : '50000@'"
+    value: "isTv || isSeason ? '62000@' : '50000@'"
   logoMax:
     type: expr
-    value: "isTv ? '750x200>' : '820x135>'"
+    value: "isTv || isSeason ? '750x200>' : '820x135>'"
+  # Movies and shows: centred on row 1287. Seasons: bottom on row 1360, label under it
+  logoGravity:
+    type: expr
+    value: "isSeason ? 'south' : 'center'"
+  logoGeometry:
+    type: expr
+    value: "isSeason ? '+0+140' : '+0+537'"
 
 steps:
   - name: "darken-base"
@@ -33,11 +40,12 @@ steps:
       - "{{templateResources}}/overlays/defaultGradient.png"
       - "-composite"
 
+  # The logo is three steps so "white-logo" can be switched off for brand logos
+  # DarkMatte keeps in colour (LEGO): stepOverrides {"white-logo": false}
   - name: "add-logo"
-    condition: "hasLogo && !isSeason"
+    condition: "hasLogo"
     args:
       - "("
-      # Real DarkMatte: logo sized by area (see variables), centred on row 1287
       - "{{logoPath}}"
       - "-trim"
       - "+repage"
@@ -45,35 +53,10 @@ steps:
       - "{{logoArea}}"
       - "-resize"
       - "{{logoMax}}"
-      # White like real DarkMatte logos: each pixel's brightness (its strongest
-      # channel, so red, orange and green count as bright), and 60% or brighter
-      # to white; dark detail inside a logo stays dark
-      - "-channel"
-      - "RGB"
-      - "-fx"
-      - "min(1,max(u.r,max(u.g,u.b))/0.6)"
-      - "+channel"
-      - ")"
-      - "-gravity"
-      - "center"
-      - "-geometry"
-      - "+0+537"
-      - "-compose"
-      - "over"
-      - "-composite"
 
-  - name: "add-logo-season"
-    condition: "hasLogo && isSeason"
+  - name: "white-logo"
+    condition: "hasLogo"
     args:
-      - "("
-      # Same size as the show logo, bottom on row 1360, the season label under it
-      - "{{logoPath}}"
-      - "-trim"
-      - "+repage"
-      - "-resize"
-      - "62000@"
-      - "-resize"
-      - "750x200>"
       # White like real DarkMatte logos: each pixel's brightness (its strongest
       # channel, so red, orange and green count as bright), and 60% or brighter
       # to white; dark detail inside a logo stays dark
@@ -82,11 +65,15 @@ steps:
       - "-fx"
       - "min(1,max(u.r,max(u.g,u.b))/0.6)"
       - "+channel"
+
+  - name: "place-logo"
+    condition: "hasLogo"
+    args:
       - ")"
       - "-gravity"
-      - "south"
+      - "{{logoGravity}}"
       - "-geometry"
-      - "+0+140"
+      - "{{logoGeometry}}"
       - "-compose"
       - "over"
       - "-composite"

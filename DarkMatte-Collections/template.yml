@@ -9,7 +9,7 @@
 
 name: "DarkMatte Collections"
 description: "DarkMatte for collections: the logo with COLLECTION under it"
-version: "3.5"
+version: "3.6"
 author: "Alsharad (from SuFx)"
 
 variables:
@@ -31,6 +31,8 @@ steps:
       - "{{templateResources}}/overlays/defaultGradient.png"
       - "-composite"
 
+  # The logo is three steps so "white-logo" can be switched off for brand logos
+  # DarkMatte keeps in colour (LEGO): stepOverrides {"white-logo": false}
   - name: "add-logo"
     condition: "hasLogo"
     args:
@@ -43,6 +45,10 @@ steps:
       - "60000@"
       - "-resize"
       - "700x145>"
+
+  - name: "white-logo"
+    condition: "hasLogo"
+    args:
       # White like real DarkMatte logos: each pixel's brightness (its strongest
       # channel, so red, orange and green count as bright), and 60% or brighter
       # to white; dark detail inside a logo stays dark
@@ -51,6 +57,10 @@ steps:
       - "-fx"
       - "min(1,max(u.r,max(u.g,u.b))/0.6)"
       - "+channel"
+
+  - name: "place-logo"
+    condition: "hasLogo"
+    args:
       - ")"
       - "-gravity"
       - "south"
